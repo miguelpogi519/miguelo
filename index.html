@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Matthew Koruyaze: Last Smile</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #111;
+      color: white;
+    }
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+    #log {
+      margin-top: 20px;
+      height: 150px;
+      overflow-y: auto;
+      border: 1px solid white;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>⚽ Matthew Koruyaze: Last Smile</h1>
+<h2>VS Ritsumeikan High</h2>
+
+<p>Score: <span id="player">0</span> - <span id="enemy">2</span></p>
+
+<button onclick="play()">Attack ⚡</button>
+
+<div id="log"></div>
+
+<script>
+let player = 0;
+let enemy = 2;
+let awakened = false;
+
+function log(text) {
+  document.getElementById("log").innerHTML += text + "<br>";
+}
+
+function updateScore() {
+  document.getElementById("player").innerText = player;
+  document.getElementById("enemy").innerText = enemy;
+}
+
+function play() {
+
+  let chance = Math.random();
+
+  // Awakening moment
+  if (player === 0 && chance > 0.7 && !awakened) {
+    awakened = true;
+    log("Matthew remembers why he plays... He smiles again.");
+  }
+
+  if (awakened) {
+    chance += 0.3; // boost after awakening
+  }
+
+  if (chance > 0.6) {
+    player++;
+    log("🔥 GOAL by Matthew!");
+  } else {
+    log("❌ Missed chance...");
+  }
+
+  // Enemy random goal
+  if (Math.random() > 0.8) {
+    enemy++;
+    log("⚠️ Ritsumeikan scores!");
+  }
+
+  updateScore();
+
+  // Win condition
+  if (player >= 5) {
+    log("🏆 COMEBACK COMPLETE! YOU WIN 5-2!");
+    alert("Matthew smiles again. Victory!");
+    location.reload();
+  }
+
+  // Lose condition
+  if (enemy >= 5) {
+    log("💔 You lost... The smile fades again.");
+    alert("Try again!");
+    location.reload();
+  }
+}
+</script>
+
+</body>
+</html>
